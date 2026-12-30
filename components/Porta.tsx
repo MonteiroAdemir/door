@@ -1,9 +1,9 @@
 import styles from "../styles/Porta.module.css"
-import Presente from "./Presente"
-import PortaModel from "../model/porta"
-import { somAbrirPorta, somAcerto, somErro, pronunciarPrenda } from "../functions/sons"
-import { sortearPrenda } from "../functions/prendas"
-import { useState } from "react"
+import Presente from './Presente'
+import PortaModel from '../model/porta'
+import { somAbrirPorta, somAcerto, somErro, pronunciarPrenda } from '../functions/sons'
+import { sortearPrenda } from '../functions/prendas'
+import { useState } from 'react'
 
 interface PortaProps {
     value: PortaModel
@@ -13,11 +13,13 @@ interface PortaProps {
 export default function Porta(props: PortaProps) {
     const [prendaAtual, setPrendaAtual] = useState<string | null>(null)
     const porta = props.value
-    const selecionada = porta.selecionada && !porta.aberta ? styles.selecionada : ""
-    const aberta = porta.aberta ? styles.aberta : ""
+    const selecionada = porta.selecionada && !porta.aberta ? styles.selecionada : ''
+    const aberta = porta.aberta ? styles.aberta : ''
 
     const clicar = () => {
-        if (porta.aberta) return
+        if (porta.aberta) {
+            return
+        }
         if (!porta.selecionada) {
             props.onChange(porta.alternarSelecao())
             return
@@ -35,10 +37,9 @@ export default function Porta(props: PortaProps) {
             }
         }, 380)
     }
-
-    const tecla = (evento: React.KeyboardEvent<HTMLDivElement>) => {
-        if (evento.key === "Enter" || evento.key === " ") {
-            evento.preventDefault()
+    const tecla = (e: React.KeyboardEvent<HTMLDivElement>) => {
+        if (e.key === 'Enter' || e.key === ' ') {
+            e.preventDefault()
             clicar()
         }
     }
@@ -46,7 +47,7 @@ export default function Porta(props: PortaProps) {
     function renderizarPorta() {
         return (
             <div className={styles.porta}>
-                <div className={styles.numero}>{String(porta.numero).padStart(2, "0")}</div>
+                <div className={styles.numero}>{String(porta.numero).padStart(2, '0')}</div>
                 <div className={styles.macaneta}></div>
             </div>
         )
@@ -54,20 +55,35 @@ export default function Porta(props: PortaProps) {
 
     return (
         <div
-            className={styles.area + " " + selecionada + " " + aberta}
+            className={`${styles.area} ${selecionada} ${aberta}`}
             onClick={clicar}
             onKeyDown={tecla}
             role="button"
             tabIndex={porta.aberta ? -1 : 0}
             aria-pressed={porta.selecionada}
-            aria-label={"Porta " + porta.numero + (porta.selecionada ? ", selecionada" : "") + (porta.aberta ? ", aberta" : "")}
+            aria-label={`Porta ${porta.numero}${porta.selecionada ? ', selecionada' : ''}${porta.aberta ? ', aberta' : ''}`}
         >
-            <div className={styles.estrutura + " " + selecionada}>
-                {porta.fechada ? renderizarPorta() : porta.temPresente ? <Presente /> : (
-                    prendaAtual && <div className={styles.prendaPopup}><span>{prendaAtual}</span></div>
-                )}
+            <div className={`${styles.estrutura} ${selecionada}`}>
+                {porta.fechada ?
+                    renderizarPorta() :
+                    porta.temPresente ? (
+                        <div className={styles.vitoria}>
+                            <Presente />
+                            <div className={styles.valorPremio} role="status" aria-live="polite">
+                                <span>Parabéns, ganhou</span>
+                                <strong>R$ 45,00</strong>
+                            </div>
+                        </div>
+                    ) : (
+                        prendaAtual && (
+                            <div className={styles.prendaPopup}>
+                                <span>{prendaAtual}</span>
+                            </div>
+                        )
+                    )
+                }
             </div>
             <div className={styles.chao}></div>
         </div>
     )
-}
+}

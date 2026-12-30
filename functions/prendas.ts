@@ -1,16 +1,20 @@
 const prendas = [
-    "Imite um robô pedindo pizza.",
-    "Imite um gato acordando.",
-    "Narre a porta num jogo de futebol.",
-    "Anuncie o clima no rádio.",
-    "Venda uma colher como artigo de luxo.",
-    "Imite um pato atravessando a rua.",
-    "Ria como um vilão por cinco segundos.",
-    "Imite um astronauta no rádio.",
-    "Cante "parabéns" como ópera.",
-    "Fale com marshmallow na boca.",
-    "Faça pose de estátua e dê um nome.",
-    "Narre a sala como documentário."
+    'Paquere uma porta como protagonista de novela.',
+    'Faça uma propaganda chique de um chinelo imaginário.',
+    'Narre sua caminhada como final de Copa do Mundo.',
+    'Dê uma entrevista como se tivesse acabado de ganhar um prêmio por perder.',
+    'Faça uma dancinha de comemoração por dez segundos.',
+    'Imite um pato atravessando a rua, com pressa e tudo.',
+    'Dê uma bronca dramática em uma cadeira.',
+    'Faça uma previsão do tempo para dentro da geladeira.',
+    'Venda uma colher como se custasse um milhão de reais.',
+    'Faça uma declaração de amor para uma pizza, curto e grosso.',
+    'Imite um influencer fazendo publi de uma meia.',
+    'Finja que está numa passarela usando um objeto como roupa de luxo.',
+    'Conte uma piada ruim e ria como se fosse a melhor do mundo.',
+    'Narre alguém pegando água como documentário da natureza.',
+    'Faça uma ligação imaginária para reclamar que sua batata está triste.',
+    'Imite um robô tentando dançar sem atualizar o sistema.'
 ]
 
 let prendasRestantes: string[] = []
@@ -32,6 +36,6 @@ function embaralharPrendas(): string[] {
 
 export function sortearPrenda(): string {
     if (prendasRestantes.length === 0) prendasRestantes = embaralharPrendas()
-    ultimaPrenda = prendasRestantes.pop() || prendas[0]
-    return ultimaPrenda
+    ultimaPrenda = prendasRestantes.pop() || null
+    return ultimaPrenda || prendas[0]
 }
