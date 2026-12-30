@@ -65,7 +65,7 @@ export default function Porta(props: PortaProps) {
         >
             <div className={`${styles.estrutura} ${selecionada}`}>
                 {porta.fechada ?
-                    renderizarPorta() :
+                    renderizarPorta() : 
                     porta.temPresente ? (
                         <div className={styles.vitoria}>
                             <Presente />
@@ -86,4 +86,4 @@ export default function Porta(props: PortaProps) {
             <div className={styles.chao}></div>
         </div>
     )
-}
+}

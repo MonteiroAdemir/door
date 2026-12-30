@@ -8,7 +8,7 @@ export default function Formulario() {
   function iniciarJogo() {
     window.localStorage.removeItem("participantes-portas")
     const porta = Math.floor(Math.random() * qtdePortas) + 1
-    router.push("/jogo/" + qtdePortas + "/" + porta)
+    router.push(`/jogo/${qtdePortas}/${porta}`)
   }
 
   return (

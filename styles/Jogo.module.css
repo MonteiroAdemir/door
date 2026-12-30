@@ -1,37 +1,109 @@
 .jogo {
-    position: relative; z-index: 1; display: flex; width: 100%; height: 100svh; min-height: 0; overflow: hidden;
-    flex-direction: row; align-items: center; justify-content: center; gap: clamp(10px, 1.6vw, 20px); padding: 8px 14px 42px;
+    position: relative;
+    z-index: 1;
+    display: flex;
+    width: 100%;
+    height: 100svh;
+    min-height: 0;
+    overflow: hidden;
+    flex-direction: row;
+    align-items: center;
+    justify-content: center;
+    gap: clamp(10px, 1.6vw, 20px);
+    padding: 8px 14px 42px;
 }
+
 .participantes {
-    flex: 0 0 clamp(145px, 17vw, 190px); padding: 14px; border: 1px solid rgba(211, 226, 232, .14);
-    border-radius: 16px; background: rgba(255, 255, 255, .045); box-shadow: 0 12px 36px rgba(0, 0, 0, .16);
+    flex: 0 0 clamp(145px, 17vw, 190px);
+    padding: 14px;
+    border: 1px solid rgba(211, 226, 232, .14);
+    border-radius: 16px;
+    background: rgba(255, 255, 255, .045);
+    box-shadow: 0 12px 36px rgba(0, 0, 0, .16);
 }
-.participantes h2 { margin: 0 0 10px; color: #e7eff1; font-size: 1rem; font-weight: 700; }
-.listaParticipantes { display: grid; gap: 6px; }
-.linhaParticipante { display: flex; min-width: 0; align-items: center; gap: 8px; }
+
+.participantes h2 {
+    margin: 0 0 10px;
+    color: #e7eff1;
+    font-size: 1rem;
+    font-weight: 700;
+}
+
+.listaParticipantes {
+    display: grid;
+    gap: 6px;
+}
+
+.linhaParticipante {
+    display: flex;
+    min-width: 0;
+    align-items: center;
+    gap: 8px;
+}
+
 .linhaParticipante > span {
-    display: grid; width: 28px; height: 30px; flex: 0 0 28px; place-items: center; border: 1px solid rgba(159, 226, 184, .22);
-    border-radius: 8px; background: rgba(159, 226, 184, .09); color: #b9e8c8; font-size: .78rem; font-weight: 700;
+    display: grid;
+    width: 28px;
+    height: 30px;
+    flex: 0 0 28px;
+    place-items: center;
+    border: 1px solid rgba(159, 226, 184, .22);
+    border-radius: 8px;
+    background: rgba(159, 226, 184, .09);
+    color: #b9e8c8;
+    font-size: .78rem;
+    font-weight: 700;
 }
+
 .linhaParticipante input {
-    width: 100%; min-width: 0; height: 34px; padding: 0 9px; border: 1px solid rgba(211, 226, 232, .16);
-    border-radius: 8px; outline: none; background: rgba(10, 19, 25, .56); color: #f5f7fb; font: inherit; font-size: .84rem;
+    width: 100%;
+    min-width: 0;
+    height: 34px;
+    padding: 0 9px;
+    border: 1px solid rgba(211, 226, 232, .16);
+    border-radius: 8px;
+    outline: none;
+    background: rgba(10, 19, 25, .56);
+    color: #f5f7fb;
+    font: inherit;
+    font-size: .84rem;
 }
+
 .linhaParticipante input::placeholder { color: #819198; }
 .linhaParticipante input:focus { border-color: #82c8a0; box-shadow: 0 0 0 2px rgba(130, 200, 160, .16); }
+
 .portas {
-    display: grid; flex: 0 1 auto; width: auto; height: min(calc(100svh - 52px), 760px); max-width: calc(100vw - 190px);
-    min-height: 0; aspect-ratio: 200 / 290; grid-template-columns: repeat(3, minmax(0, 1fr));
-    grid-template-rows: repeat(3, minmax(0, 1fr)); justify-items: center; gap: 3px 2px;
+    display: grid;
+    flex: 0 1 auto;
+    width: auto;
+    height: min(calc(100svh - 52px), 760px);
+    max-width: calc(100vw - 190px);
+    min-height: 0;
+    aspect-ratio: 200 / 290;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-template-rows: repeat(3, minmax(0, 1fr));
+    justify-items: center;
+    gap: 3px 2px;
 }
+
 .botoes { position: absolute; right: 0; bottom: 7px; left: 0; display: flex; justify-content: center; }
 .botoes button {
-    display: inline-flex; align-items: center; gap: 9px; padding: 5px 12px; border: 1px solid rgba(211, 226, 232, .18);
-    border-radius: 12px; background: rgba(255, 255, 255, .055); color: #d7e0e5; cursor: pointer; font-size: .9rem; font-weight: 600;
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    padding: 5px 12px;
+    border: 1px solid rgba(211, 226, 232, .18);
+    border-radius: 12px;
+    background: rgba(255, 255, 255, .055);
+    color: #d7e0e5;
+    cursor: pointer;
+    font-size: .9rem;
+    font-weight: 600;
     transition: background .18s ease, border-color .18s ease;
 }
 .botoes button:hover { background: rgba(255, 255, 255, .11); border-color: rgba(211, 226, 232, .35); }
 .botoes button:focus-visible { outline: 3px solid #82c8b2; outline-offset: 3px; }
+
 @media (max-aspect-ratio: 4/5) {
     .jogo { flex-direction: column; gap: 7px; padding: 7px 8px 42px; }
     .participantes { width: min(100%, 480px); flex: 0 0 auto; padding: 9px 10px; }
@@ -40,9 +112,19 @@
     .linhaParticipante { gap: 4px; }
     .linhaParticipante > span { width: 25px; height: 30px; flex-basis: 25px; }
     .linhaParticipante input { height: 32px; padding: 0 6px; font-size: .78rem; }
-    .portas { width: min(100%, 68svh); height: auto; max-width: 100%; max-height: calc(100svh - 204px); flex: 0 1 auto; }
+    .portas {
+        width: min(100%, 68svh);
+        height: auto;
+        max-width: 100%;
+        max-height: calc(100svh - 204px);
+        flex: 0 1 auto;
+    }
 }
+
 @media (max-height: 560px) and (min-aspect-ratio: 4/5) {
-    .jogo { padding-bottom: 38px; } .participantes { padding: 9px; } .participantes h2 { margin-bottom: 6px; }
-    .listaParticipantes { gap: 3px; } .linhaParticipante input, .linhaParticipante > span { height: 27px; }
+    .jogo { padding-bottom: 38px; }
+    .participantes { padding: 9px; }
+    .participantes h2 { margin-bottom: 6px; }
+    .listaParticipantes { gap: 3px; }
+    .linhaParticipante input, .linhaParticipante > span { height: 27px; }
 }

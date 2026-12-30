@@ -7,6 +7,7 @@ import { useRouter } from "next/router"
 
 export default function Jogo() {
     const router = useRouter()
+
     const [valido, setValido] = useState(false)
     const [portas, setPortas] = useState([])
     const [participantes, setParticipantes] = useState<string[]>(Array(9).fill(""))
@@ -35,28 +36,27 @@ export default function Jogo() {
     }
 
     useEffect(() => {
-        const qtdePortas = +router.query.portas
+        const portas = +router.query.portas
         const temPresente = +router.query.temPresente
-        const qtdePortasValida = qtdePortas >= 3 && qtdePortas <= 100
-        const temPresenteValido = temPresente >= 1 && temPresente <= qtdePortas
+        
+        const qtdePortasValida = portas >= 3 && portas <= 100
+        const temPresenteValido = temPresente >= 1 && temPresente <= portas 
+        
         setValido(qtdePortasValida && temPresenteValido)
-    }, [router.query.portas, router.query.temPresente])
+    }, [portas, router.query.portas, router.query.temPresente])
 
     useEffect(() => {
-        const qtdePortas = +router.query.portas
+        const portas = +router.query.portas
         const temPresente = +router.query.temPresente
-        if (qtdePortas >= 3 && temPresente >= 1 && temPresente <= qtdePortas) {
-            setPortas(criarPortas(qtdePortas, temPresente))
-        }
-    }, [router.query.portas, router.query.temPresente])
+        setPortas(criarPortas(portas, temPresente))
+    }, [router?.query])
 
     function renderizarPortas() {
-        return portas.map(porta => (
-            <Porta key={porta.numero} value={porta}
-                onChange={novaPorta => setPortas(atuais => atualizarPortas(atuais, novaPorta))} />
-        ))
+        return portas.map(porta => {
+            return <Porta key={porta.numero} value={porta}
+                onChange={novaPorta => setPortas(atualizarPortas(portas, novaPorta))} />
+        })
     }
-
     return (
         <main className={styles.jogo}>
             <section className={styles.participantes} aria-label="Participantes por porta">
@@ -66,7 +66,7 @@ export default function Jogo() {
                         <label className={styles.linhaParticipante} key={indice}>
                             <span>{String(indice + 1).padStart(2, "0")}</span>
                             <input
-                                aria-label={"Nome do participante da porta " + (indice + 1)}
+                                aria-label={`Nome do participante da porta ${indice + 1}`}
                                 maxLength={32}
                                 onChange={evento => atualizarParticipante(indice, evento.target.value)}
                                 placeholder="Nome"
