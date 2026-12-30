@@ -1,89 +1,73 @@
-import styles from "../../../styles/Jogo.module.css"
-import { useEffect, useState } from "react"
-import Porta from "../../../components/Porta"
-import { atualizarPortas, criarPortas } from "../../../functions/portas"
-import Link from "next/link"
-import { useRouter } from "next/router"
+import styles from "../styles/Porta.module.css"
+import Presente from "./Presente"
+import PortaModel from "../model/porta"
+import { somAbrirPorta, somAcerto, somErro, pronunciarPrenda } from "../functions/sons"
+import { sortearPrenda } from "../functions/prendas"
+import { useState } from "react"
 
-export default function Jogo() {
-    const router = useRouter()
-    const [valido, setValido] = useState(false)
-    const [portas, setPortas] = useState([])
-    const [participantes, setParticipantes] = useState<string[]>(Array(9).fill(""))
+interface PortaProps {
+    value: PortaModel
+    onChange: (novaPorta: PortaModel) => void
+}
 
-    useEffect(() => {
-        const salvos = window.localStorage.getItem("participantes-portas")
-        if (salvos) {
-            try {
-                const nomes = JSON.parse(salvos)
-                if (Array.isArray(nomes)) {
-                    setParticipantes(Array.from({ length: 9 }, (_, i) => nomes[i] || ""))
-                }
-            } catch {
-                window.localStorage.removeItem("participantes-portas")
-            }
+export default function Porta(props: PortaProps) {
+    const [prendaAtual, setPrendaAtual] = useState<string | null>(null)
+    const porta = props.value
+    const selecionada = porta.selecionada && !porta.aberta ? styles.selecionada : ""
+    const aberta = porta.aberta ? styles.aberta : ""
+
+    const clicar = () => {
+        if (porta.aberta) return
+        if (!porta.selecionada) {
+            props.onChange(porta.alternarSelecao())
+            return
         }
-    }, [])
 
-    function atualizarParticipante(indice: number, nome: string) {
-        setParticipantes(atuais => {
-            const novos = [...atuais]
-            novos[indice] = nome
-            window.localStorage.setItem("participantes-portas", JSON.stringify(novos))
-            return novos
-        })
+        props.onChange(porta.abrir())
+        const prenda = porta.temPresente ? null : sortearPrenda()
+        if (prenda) setPrendaAtual(prenda)
+        somAbrirPorta()
+        window.setTimeout(() => {
+            if (porta.temPresente) somAcerto()
+            else {
+                somErro()
+                if (prenda) pronunciarPrenda(prenda)
+            }
+        }, 380)
     }
 
-    useEffect(() => {
-        const qtdePortas = +router.query.portas
-        const temPresente = +router.query.temPresente
-        const qtdePortasValida = qtdePortas >= 3 && qtdePortas <= 100
-        const temPresenteValido = temPresente >= 1 && temPresente <= qtdePortas
-        setValido(qtdePortasValida && temPresenteValido)
-    }, [router.query.portas, router.query.temPresente])
-
-    useEffect(() => {
-        const qtdePortas = +router.query.portas
-        const temPresente = +router.query.temPresente
-        if (qtdePortas >= 3 && temPresente >= 1 && temPresente <= qtdePortas) {
-            setPortas(criarPortas(qtdePortas, temPresente))
+    const tecla = (evento: React.KeyboardEvent<HTMLDivElement>) => {
+        if (evento.key === "Enter" || evento.key === " ") {
+            evento.preventDefault()
+            clicar()
         }
-    }, [router.query.portas, router.query.temPresente])
+    }
 
-    function renderizarPortas() {
-        return portas.map(porta => (
-            <Porta key={porta.numero} value={porta}
-                onChange={novaPorta => setPortas(atuais => atualizarPortas(atuais, novaPorta))} />
-        ))
+    function renderizarPorta() {
+        return (
+            <div className={styles.porta}>
+                <div className={styles.numero}>{String(porta.numero).padStart(2, "0")}</div>
+                <div className={styles.macaneta}></div>
+            </div>
+        )
     }
 
     return (
-        <main className={styles.jogo}>
-            <section className={styles.participantes} aria-label="Participantes por porta">
-                <h2>Participantes</h2>
-                <div className={styles.listaParticipantes}>
-                    {participantes.map((nome, indice) => (
-                        <label className={styles.linhaParticipante} key={indice}>
-                            <span>{String(indice + 1).padStart(2, "0")}</span>
-                            <input
-                                aria-label={"Nome do participante da porta " + (indice + 1)}
-                                maxLength={32}
-                                onChange={evento => atualizarParticipante(indice, evento.target.value)}
-                                placeholder="Nome"
-                                value={nome}
-                            />
-                        </label>
-                    ))}
-                </div>
-            </section>
-            <div className={styles.portas}>
-                {valido ? renderizarPortas() : <h1>Valores inválidos</h1>}
+        <div
+            className={styles.area + " " + selecionada + " " + aberta}
+            onClick={clicar}
+            onKeyDown={tecla}
+            role="button"
+            tabIndex={porta.aberta ? -1 : 0}
+            aria-pressed={porta.selecionada}
+            aria-label={"Porta " + porta.numero + (porta.selecionada ? ", selecionada" : "") + (porta.aberta ? ", aberta" : "")}
+        >
+            <div className={styles.estrutura + " " + selecionada}>
+                {porta.fechada ? renderizarPorta() : porta.temPresente ? <Presente /> : (
+                    prendaAtual && <div className={styles.prendaPopup}><span>{prendaAtual}</span></div>
+                )}
             </div>
-            <div className={styles.botoes}>
-                <Link href="/" passHref>
-                    <button><span aria-hidden="true">↻</span> Nova partida</button>
-                </Link>
-            </div>
-        </main>
+            <div className={styles.chao}></div>
+        </div>
     )
 }
