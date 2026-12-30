@@ -1,33 +1,6 @@
-.presente {
-    position: relative;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-}
-
-.tampa {
-    width: 100px;
-    height: 25px;
-    background-color: #7aa944;
-}
-
-.corpo {
-    width: 90px;
-    height: 60px;
-    background-color: #5c7e32;
-}
-
-.laco1 {
-    position: absolute;
-    width: 15px;
-    height: 85px;
-    background-color: red;
-}
-
-.laco2 {
-    position: absolute;
-    top: 40px;
-    width: 90px;
-    height: 15px;
-    background-color: red;
-}
+.presente { position: relative; display: flex; flex-direction: column; align-items: center; filter: drop-shadow(0 8px 12px rgba(0,0,0,.24)); animation: aparecer .42s cubic-bezier(.2,.8,.2,1) both; }
+.tampa { z-index: 1; width: clamp(46px, 8vh, 78px); height: clamp(12px, 2.5vh, 20px); border-radius: 5px 5px 2px 2px; background: linear-gradient(100deg, #e7bd72, #f3d493 50%, #d5a65a); }
+.corpo { width: clamp(42px, 7.2vh, 70px); height: clamp(28px, 6vh, 48px); border-radius: 0 0 5px 5px; background: linear-gradient(100deg, #c78d48, #e2b96b 50%, #b87c3e); }
+.laco1 { position: absolute; z-index: 2; width: clamp(7px, 1.4vh, 11px); height: clamp(40px, 8.5vh, 68px); border-radius: 2px; background: #82c8b2; }
+.laco2 { position: absolute; z-index: 2; top: clamp(27px, 5vh, 40px); width: clamp(42px, 7.2vh, 70px); height: clamp(7px, 1.4vh, 10px); border-radius: 2px; background: #82c8b2; }
+@keyframes aparecer { from { opacity: 0; transform: translateY(8px) scale(.88); } to { opacity: 1; transform: translateY(0) scale(1); } }
