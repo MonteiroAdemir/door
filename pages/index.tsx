@@ -1,37 +1,31 @@
 import styles from "../styles/Formulario.module.css"
-import Cartao from "../components/Cartao";
-import Link from "next/link"
-import EntradaNumerica from "../components/EntradaNumerica";
-import { useState } from "react";
+import { useRouter } from "next/router";
 
 export default function Formulario() {
-  const [qtdePortas, setQtdePortas] = useState(3)
-  const [comPresente, setComPresente] = useState(1)
+  const router = useRouter()
+  const qtdePortas = 9
+
+  function iniciarJogo() {
+    window.localStorage.removeItem("participantes-portas")
+    const porta = Math.floor(Math.random() * qtdePortas) + 1
+    router.push("/jogo/" + qtdePortas + "/" + porta)
+  }
 
   return (
     <div className={styles.formulario}>
-      <div>
-        <Cartao bgcolor="#c0392c">
-          <h1>Porta com Presente</h1>
-        </Cartao>
-        <Cartao>
-          <EntradaNumerica text="Qtde Portas?"
-            value={qtdePortas}
-            onChange={novaQtde => setQtdePortas(novaQtde)} />
-        </Cartao>
-      </div>
-      <div>
-        <Cartao>
-          <EntradaNumerica text="Porta com Presente?"
-            value={comPresente}
-            onChange={novaPortaComPresente => setComPresente(novaPortaComPresente)} />
-        </Cartao>
-        <Cartao bgcolor="#28a085">
-          <Link href={`/jogo/${qtdePortas}/${comPresente}`} passHref>
-            <h2 className={styles.link}>Iniciar</h2>
-          </Link>
-        </Cartao>
-      </div>
+      <main className={styles.painel}>
+        <div className={styles.eyebrow}>DESAFIO DE PROBABILIDADE</div>
+        <h1>Monty Hall</h1>
+        <p>Três escolhas, nove portas e um presente escondido.</p>
+        <div className={styles.info}>
+          <span className={styles.infoIcon}>✦</span>
+          <span>O presente muda de lugar a cada partida.</span>
+        </div>
+        <button className={styles.link} onClick={iniciarJogo}>
+          Começar partida <span aria-hidden="true">→</span>
+        </button>
+      </main>
+      <div className={styles.rodape}>ESCOLHA COM ATENÇÃO</div>
     </div>
   )
 }
